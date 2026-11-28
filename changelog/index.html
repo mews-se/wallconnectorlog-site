@@ -22,6 +22,39 @@ issues.</p>
 <a href="https://github.com/mews-se/wallconnectorlog-ios/tree/dev"><code>dev</code> branch</a>,
 next to the <a href="https://github.com/mews-se/wallconnectorlog-ios/issues">open issues</a>.</p>
 
+<h2>2.0 — 28 November 2026</h2>
+
+<p>Two additions,
+<a href="https://apps.apple.com/app/wallconnectorlog/id6807546205">on the App Store</a>
+and tagged <a href="https://github.com/mews-se/wallconnectorlog-ios/releases/tag/v2.0">v2.0</a>
+on GitHub. The larger one is that the app no longer needs the server. Settings and the first
+screen now ask what the address belongs to, a WallConnectorLog server or a Wall Connector Gen 3,
+instead of guessing from the address. With the Wall Connector chosen the app reads the charger
+itself over plain HTTP, on port 80 unless another is given, from the same four endpoints the
+server polls, and puts together what the server would have sent: the power from the volts and
+amps on each phase, the charger's state in words, the lifetime counters and the Wi-Fi details.
+The live tiles on the Overview, the lifetime card, the technical page and the widget work as they
+do with a server. The line under the charger's state comes from the charger's own counters: the
+running charge while a car is plugged in and, once it has left, the last session's energy.</p>
+
+<p>That last session is all the history a Wall Connector keeps, so the rest stays with the
+server. The Sessions and Statistics tabs, and the place on the Overview where the power and grid
+quality charts would be, say so and link to it; the Wi-Fi and counter histories, spot prices,
+Grafana and the CSV export wait until there is one. Under Diagnostics the charger's firmware,
+uptime, Wi-Fi signal and address take the place of the server's rows, and away from home the
+widget says that the Wall Connector is unreachable.</p>
+
+<p>The other addition is in a session's details, where the three curves now share one reading.
+Drag along the power, temperature or phase-current curve and the line sits at the same moment in
+all three, with the power, the handle, PCBA and MCU temperatures and the current on each phase
+above them, every value in its line's colour. The power chart on the Overview keeps a reading of
+its own. A session in progress is read again every 15 seconds while its details are on screen,
+tiles and curves alike, and once more after it ends. When the server has no samples for a
+session, a line under the tiles says why: an open session gets its curves with the first
+readings, and an older one has outlived the server's retention, 90 days by default, while its
+figures are kept. A server older than 1.2 keeps no samples per session and shows no such
+line.</p>
+
 <h2>1.3 — 14 November 2026</h2>
 
 <p>One addition,
