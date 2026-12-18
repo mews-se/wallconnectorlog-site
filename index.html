@@ -19,8 +19,13 @@ charger itself keeps no history. The app gives that log an interface built for t
 charger status, the real charge sessions the server has derived, and the charger's lifetime
 counters.</p>
 
-<p>It talks only to a server you run yourself. It never connects to Tesla, there is no account to
-create, no service in between, and nothing leaves your network.</p>
+<p>Without a server the app reads the Wall Connector itself: live status, the running charge, the
+last session's energy, the lifetime counters and the widget. The session history, the statistics
+and the charts over time come with the server.</p>
+
+<p>It talks only to a server you run yourself or to the Wall Connector on your own network. It
+never connects to Tesla, there is no account to create, no service in between, and nothing leaves
+your network.</p>
 
 <p>WallConnectorLog is a sibling of <a href="https://evlog.martinstockzell.se/">EVLog</a>,
 the same developer's TeslaMate companion — one app for the car, one for the charger, built the
@@ -33,10 +38,12 @@ tried before there is anything to connect to.</p>
 
 <h2>What you need</h2>
 <ul>
-  <li>A running <a href="https://github.com/mews-se/wallconnectorlog">WallConnectorLog</a> server
-      — two files, <code>docker-compose.yml</code> and <code>.env</code>, are the whole
+  <li>A Tesla Wall Connector Gen 3 on your network</li>
+  <li>For the history, a running <a href="https://github.com/mews-se/wallconnectorlog">WallConnectorLog</a>
+      server: two files, <code>docker-compose.yml</code> and <code>.env</code>, are the whole
       install</li>
-  <li>The server reachable from your phone, by default on port 4680</li>
+  <li>The server or the charger reachable from your phone: the server by default on port 4680, the
+      charger on port 80</li>
 </ul>
 
 <nav>

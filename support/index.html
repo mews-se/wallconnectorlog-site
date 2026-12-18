@@ -10,24 +10,27 @@
 
 <h1>Support</h1>
 <p class="lede">WallConnectorLog is a free, unofficial iPhone companion to the WallConnectorLog
-server.</p>
+server. Without a server it reads the Wall Connector itself.</p>
 
 <p>It shows live charger status, the real charge sessions the server has derived, and the
-charger's lifetime counters. It connects only to a server you run yourself. It is a sibling of
+charger's lifetime counters. It connects only to a server you run yourself or to the Wall
+Connector on your own network. It is a sibling of
 <a href="https://evlog.martinstockzell.se/">EVLog</a>, the same developer's TeslaMate
 companion, and the two share a support address.</p>
 
 <h2>Requirements</h2>
 
 <ul>
-  <li>A running <a href="https://github.com/mews-se/wallconnectorlog">WallConnectorLog</a>
+  <li>A Tesla Wall Connector Gen 3 on your network</li>
+  <li>For the history, a running <a href="https://github.com/mews-se/wallconnectorlog">WallConnectorLog</a>
       server</li>
-  <li>The server reachable from your phone, by default on port 4680</li>
+  <li>The server or the charger reachable from your phone: the server by default on port 4680, the
+      charger on port 80</li>
 </ul>
 
-<p>The server address is configured under Settings in the app. Nothing is filled in to begin
-with; until an address is in place, typing <code>demo</code> in the server field runs the app on
-built-in example data.</p>
+<p>The address is configured under Settings in the app, where you also choose whether it belongs
+to a server or to the Wall Connector. Nothing is filled in to begin with; until an address is in
+place, typing <code>demo</code> in the address field runs the app on built-in example data.</p>
 
 <h2>Common questions</h2>
 
